@@ -8,8 +8,6 @@ on:
 
 permissions:
   contents: read
-  pull-requests: write
-  deployments: write
 
 concurrency:
   group: preview-${{ github.event.pull_request.number }}
@@ -22,17 +20,23 @@ jobs:
       github.event.action != 'closed' &&
       github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write
+      deployments: write
     environment:
       name: preview-pr-${{ github.event.pull_request.number }}
       url: ${{ steps.preview-url.outputs.url }}
     steps:
       - name: Checkout
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
 
       - name: Setup Node
-        uses: actions/setup-node@v6
+        uses: actions/setup-node@v7
         with:
-          node-version: '20'
+          node-version-file: '.nvmrc'
           cache: 'npm'
 
       - name: Install dependencies
@@ -62,7 +66,10 @@ jobs:
 
       - name: Set preview URL
         id: preview-url
-        run: echo "url=${{ vars.DOCS_PREVIEW_URL }}/pr-${{ github.event.pull_request.number }}/" >> "$GITHUB_OUTPUT"
+        env:
+          PREVIEW_BASE_URL: ${{ vars.DOCS_PREVIEW_URL }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: echo "url=${PREVIEW_BASE_URL}/pr-${PR_NUMBER}/" >> "$GITHUB_OUTPUT"
 
       - name: Post preview URL comment
         uses: actions/github-script@v9
@@ -111,6 +118,9 @@ jobs:
       github.event.action == 'closed' &&
       github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      deployments: write
     steps:
       - name: Configure AWS Credentials
         uses: aws-actions/configure-aws-credentials@v6
@@ -120,8 +130,12 @@ jobs:
           aws-region: ${{ secrets.DOCS_AWS_REGION }}
 
       - name: Delete preview from S3
+        env:
+          DOCS_AWS_BUCKET: ${{ secrets.DOCS_AWS_BUCKET }}
+          DOCS_AWS_BASE_PATH: ${{ vars.DOCS_AWS_BASE_PATH }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
         run: |
-          aws s3 rm "s3://${{ secrets.DOCS_AWS_BUCKET }}/${{ vars.DOCS_AWS_BASE_PATH }}/preview/pr-${{ github.event.pull_request.number }}/" --recursive
+          aws s3 rm "s3://${DOCS_AWS_BUCKET}/${DOCS_AWS_BASE_PATH}/preview/pr-${PR_NUMBER}/" --recursive
 
       - name: Deactivate deployment
         uses: actions/github-script@v9

@@ -1,7 +1,9 @@
 name: Copilot Gatekeeper
 on:
-  issue_comment:
+  issue_comment: # zizmor: ignore[dangerous-triggers] no checkout, no permissions, no secrets
     types: [created]
+
+permissions: {}
 
 jobs:
   verify-copilot-approval:
@@ -10,9 +12,11 @@ jobs:
     steps:
       - name: Check for Approval Keyword
         id: check
+        env:
+          COMMENT_BODY: ${{ github.event.comment.body }}
         run: |
           # Check if the comment contains "ready to merge" or "approved"
-          if [[ "${{ github.event.comment.body }}" =~ "ready to merge" || "${{ github.event.comment.body }}" =~ "LGTM" ]]; then
+          if [[ "$COMMENT_BODY" =~ "ready to merge" || "$COMMENT_BODY" =~ "LGTM" ]]; then
             echo "Copilot approved the PR."
             exit 0
           else
