@@ -290,3 +290,11 @@ Available skills:
 - **browser-screenshots** - Captures browser screenshots using Playwright for embedding in tutorials
 - **vscode-screenshots** - Captures VSCode window screenshots using a semi-automated workflow with countdown timer
 - **page-scroll-video** - Records scrolling videos of web pages with browser chrome for social media promotion
+
+## Tooling and CI
+
+- Node version is pinned in `.nvmrc`; CI reads it with `node-version-file`. `engines` in `package.json` sets the minimum.
+- `make help` lists shortcuts (`bootstrap`, `serve`, `check`, `build`, `test`, `verify`, `workflow-check`).
+- Workflows are linted with actionlint and zizmor (`zizmor.yml` holds the repo policy). Keep `persist-credentials: false` on checkout and the narrowest `permissions` on every job.
+- Dependabot groups npm and GitHub Actions updates into one pull request each.
+- The deploy workflow publishes `build/` to S3 on every push to `main`. Pull request previews use `BASE_PATH` from a secret.

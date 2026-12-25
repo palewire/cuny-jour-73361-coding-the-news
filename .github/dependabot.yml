@@ -7,6 +7,9 @@ updates:
       interval: 'weekly'
     open-pull-requests-limit: 10
     target-branch: 'main'
+    groups:
+      npm-dependencies:
+        patterns: ['*']
 
   # GitHub Actions workflow dependencies
   - package-ecosystem: 'github-actions'
@@ -15,3 +18,6 @@ updates:
       interval: 'weekly'
     open-pull-requests-limit: 10
     target-branch: 'main'
+    groups:
+      github-actions:
+        patterns: ['*']
