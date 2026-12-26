@@ -47,52 +47,55 @@
       <nav class="footer-nav" aria-label="Footer Navigation">
         <ul>
           <li>
-            <a href="https://www.journalism.cuny.edu/campus-hours/"
-              >Campus Hours</a
-            >
+            <a href="https://www.journalism.cuny.edu/campus-hours/">
+              Campus Hours
+            </a>
           </li>
           <li>
-            <a href="https://www.journalism.cuny.edu/public-safety-department/"
-              >Public Safety</a
-            >
+            <a href="https://www.journalism.cuny.edu/public-safety-department/">
+              Public Safety
+            </a>
           </li>
           <li>
-            <a href="https://www.journalism.cuny.edu/contact-newmark-j-school/"
-              >Contact Us</a
-            >
+            <a href="https://www.journalism.cuny.edu/contact-newmark-j-school/">
+              Contact Us
+            </a>
           </li>
           <li>
             <a
               href="https://www.journalism.cuny.edu/about-us/facilities-rentals/"
-              >Facilities Rentals</a
             >
+              Facilities Rentals
+            </a>
           </li>
           <li>
             <a
               href="https://www.journalism.cuny.edu/give-to-the-j-school/"
               target="_blank"
-              rel="noopener">Give to the J-School</a
+              rel="noopener"
             >
+              Give to the J-School
+            </a>
           </li>
           <li>
-            <a href="https://cuny.jobs/campus/school-of-journalism/jobs/"
-              >Job Opportunities</a
-            >
+            <a href="https://cuny.jobs/campus/school-of-journalism/jobs/">
+              Job Opportunities
+            </a>
           </li>
           <li>
-            <a href="https://www.journalism.cuny.edu/map-and-directions/"
-              >Map and Directions</a
-            >
+            <a href="https://www.journalism.cuny.edu/map-and-directions/">
+              Map and Directions
+            </a>
           </li>
           <li>
-            <a href="https://www.journalism.cuny.edu/privacy-policy/"
-              >Privacy Policy</a
-            >
+            <a href="https://www.journalism.cuny.edu/privacy-policy/">
+              Privacy Policy
+            </a>
           </li>
           <li>
-            <a href="https://www.journalism.cuny.edu/text-version/"
-              >Text Version</a
-            >
+            <a href="https://www.journalism.cuny.edu/text-version/">
+              Text Version
+            </a>
           </li>
         </ul>
       </nav>

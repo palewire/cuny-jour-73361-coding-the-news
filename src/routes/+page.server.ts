@@ -1,4 +1,4 @@
-import yaml from 'js-yaml';
+import { load as loadYaml } from 'js-yaml';
 import type { PageServerLoad } from './$types';
 
 export const prerender = true;
@@ -45,7 +45,7 @@ export const load: PageServerLoad = async () => {
 
   const homepageSource = homepageFiles['/src/content/homepage.yaml'];
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  const content = yaml.load(homepageSource ?? '') as Record<string, any>;
+  const content = loadYaml(homepageSource ?? '') as Record<string, any>;
 
   return {
     scripts,
