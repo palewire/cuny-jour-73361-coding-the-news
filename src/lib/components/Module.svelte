@@ -51,9 +51,9 @@
           <p>
             {homework}
             {#if number}
-              <a href="{base}/grading/module-{number}/" class="grading-link"
-                >View grading criteria &rarr;</a
-              >
+              <a href="{base}/grading/module-{number}/" class="grading-link">
+                View grading criteria &rarr;
+              </a>
             {/if}
           </p>
         </div>

@@ -58,8 +58,10 @@
                 <a
                   href={speaker.linkedin}
                   target="_blank"
-                  rel="noopener noreferrer">{speaker.name}</a
+                  rel="noopener noreferrer"
                 >
+                  {speaker.name}
+                </a>
               {:else}
                 {speaker.name}
               {/if}
